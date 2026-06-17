@@ -163,8 +163,8 @@ Phases 1 → 2 → 3 + 4 + 7 + 8 (parallel) → 5 → 6 → 9
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. App Shell | 0/3 | Not started | - |
-| 2. System Health | 0/3 | Not started | - |
+| 1. App Shell | 3/3 | Complete | 2026-06-17 |
+| 2. System Health | 3/3 | Complete | 2026-06-17 |
 | 3. Network Monitor | 0/2 | Not started | - |
 | 4. Running Applications | 0/3 | Not started | - |
 | 5. Heat Contributors | 0/2 | Not started | - |

@@ -5,33 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-06-17)
 
 **Core value:** Users can instantly understand why their Mac is hot or slow, and take action to fix it.
-**Current focus:** Phase 1: App Shell
+**Current focus:** Phase 3: Network Monitor
 
 ## Current Position
 
-Phase: 1 of 9 (App Shell)
-Plan: 0 of 3 in current phase
+Phase: 3 of 9 (Network Monitor)
+Plan: 0 of 2 in current phase
 Status: Ready to plan
-Last activity: 2026-06-17 — Roadmap created
+Last activity: 2026-06-17 — Completed Phase 2 (System Health UI & Polling)
 
-Progress: ░░░░░░░░░░ 0%
+Progress: ▓▓░░░░░░░░ 22%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 6
+- Average duration: 5 min
+- Total execution time: 0.2 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 1. App Shell | 3/3 | 15m | 5m |
+| 2. System Health | 3/3 | 15m | 5m |
 
 **Recent Trend:**
-- Last 5 plans: -
-- Trend: -
+- Last 5 plans: 5m, 5m, 5m
+- Trend: Stable
 
 *Updated after each plan completion*
 

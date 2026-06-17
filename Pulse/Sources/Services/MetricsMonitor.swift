@@ -11,21 +11,28 @@ actor MetricsMonitor: SystemMonitor {
     private let memoryProvider: MemoryProvider
     private let diskProvider: DiskProvider
     private let batteryProvider: BatteryProvider
+    private let networkProvider: NetworkProvider
     
-    // Callback to update the ViewModel on the MainActor
-    private let updateCallback: @Sendable @MainActor (Double, MemoryMetrics, DiskMetrics, BatteryMetrics) -> Void
+    // Previous network state for calculating speed
+    private var lastNetworkMetrics: NetworkMetrics?
+    private var lastNetworkTime: Date?
+    
+    // Callback to update the ViewModel on the MainActor: (cpu, mem, disk, batt, uploadSpeedBytes, downloadSpeedBytes)
+    private let updateCallback: @Sendable @MainActor (Double, MemoryMetrics, DiskMetrics, BatteryMetrics, UInt64, UInt64) -> Void
     
     init(
         cpuProvider: CPUProvider = CPUProviderImpl(),
         memoryProvider: MemoryProvider = MemoryProviderImpl(),
         diskProvider: DiskProvider = DiskProviderImpl(),
         batteryProvider: BatteryProvider = BatteryProviderImpl(),
-        updateCallback: @escaping @Sendable @MainActor (Double, MemoryMetrics, DiskMetrics, BatteryMetrics) -> Void
+        networkProvider: NetworkProvider = NetworkProviderImpl(),
+        updateCallback: @escaping @Sendable @MainActor (Double, MemoryMetrics, DiskMetrics, BatteryMetrics, UInt64, UInt64) -> Void
     ) {
         self.cpuProvider = cpuProvider
         self.memoryProvider = memoryProvider
         self.diskProvider = diskProvider
         self.batteryProvider = batteryProvider
+        self.networkProvider = networkProvider
         self.updateCallback = updateCallback
     }
     
@@ -55,9 +62,31 @@ actor MetricsMonitor: SystemMonitor {
             let disk = (try? diskProvider.getDiskUsage()) ?? DiskMetrics(used: 0, free: 0, total: 1)
             let battery = (try? batteryProvider.getBatteryStatus()) ?? BatteryMetrics(percentage: 0, isCharging: false, timeRemaining: nil, health: "Unknown")
             
+            // Network Speed Calculation
+            let currentNetwork = (try? networkProvider.getNetworkUsage()) ?? NetworkMetrics(bytesReceived: 0, bytesSent: 0)
+            let now = Date()
+            
+            var uploadSpeed: UInt64 = 0
+            var downloadSpeed: UInt64 = 0
+            
+            if let lastNet = lastNetworkMetrics, let lastTime = lastNetworkTime {
+                let timeDelta = now.timeIntervalSince(lastTime)
+                if timeDelta > 0 {
+                    if currentNetwork.bytesSent >= lastNet.bytesSent {
+                        uploadSpeed = UInt64(Double(currentNetwork.bytesSent - lastNet.bytesSent) / timeDelta)
+                    }
+                    if currentNetwork.bytesReceived >= lastNet.bytesReceived {
+                        downloadSpeed = UInt64(Double(currentNetwork.bytesReceived - lastNet.bytesReceived) / timeDelta)
+                    }
+                }
+            }
+            
+            lastNetworkMetrics = currentNetwork
+            lastNetworkTime = now
+            
             // Dispatch to MainActor
             await MainActor.run {
-                updateCallback(cpu, mem, disk, battery)
+                updateCallback(cpu, mem, disk, battery, uploadSpeed, downloadSpeed)
             }
             
             // Sleep for the current interval

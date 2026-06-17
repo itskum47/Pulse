@@ -4,6 +4,7 @@ import SwiftUI
 /// Container for all feature sections — populated incrementally across phases.
 struct DashboardView: View {
     @State private var selectedTab: DashboardTab = .overview
+    @State private var healthViewModel = HealthViewModel()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -18,7 +19,7 @@ struct DashboardView: View {
                 VStack(spacing: 16) {
                     switch selectedTab {
                     case .overview:
-                        OverviewSection()
+                        OverviewSection(healthViewModel: healthViewModel)
                     case .processes:
                         PlaceholderSection(title: "Running Applications", icon: "list.bullet", phase: 4)
                     case .heat:
@@ -38,6 +39,14 @@ struct DashboardView: View {
         }
         .frame(width: 380, height: 650)
         .background(.ultraThinMaterial)
+        .task {
+            await healthViewModel.startMonitoring()
+        }
+        .onDisappear {
+            Task {
+                await healthViewModel.stopMonitoring()
+            }
+        }
     }
 }
 
@@ -124,31 +133,42 @@ struct DashboardTabBar: View {
 // MARK: - Overview Section (Phase 1 placeholder, Phase 2 fills in)
 
 struct OverviewSection: View {
+    var healthViewModel: HealthViewModel
+
     var body: some View {
         VStack(spacing: 12) {
-            // System Health placeholder — Phase 2 adds real gauges
+            // System Health Section (Phase 2)
             GlassCard {
-                VStack(alignment: .leading, spacing: 8) {
-                    Label("System Health", systemImage: "heart.fill")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.pink)
-
-                    Text("Monitoring services loading...")
-                        .font(.system(size: 11))
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("System Health")
+                        .font(.subheadline)
+                        .fontWeight(.medium)
                         .foregroundStyle(.secondary)
+                    
+                    HStack(spacing: 24) {
+                        CircularGauge(title: "CPU", value: healthViewModel.cpuUsage, color: .green)
+                        CircularGauge(title: "Memory", value: healthViewModel.memoryUsage * 100, color: .blue)
+                        CircularGauge(title: "Disk", value: healthViewModel.diskUsage * 100, color: .purple)
+                    }
+                    .frame(maxWidth: .infinity)
                 }
             }
 
-            // Network placeholder — Phase 3
-            GlassCard {
-                VStack(alignment: .leading, spacing: 8) {
-                    Label("Network", systemImage: "network")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.blue)
-
-                    Text("Network monitor loading...")
-                        .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
+            // Network Monitor Section (Phase 3)
+            if FeatureFlags.networkMonitor {
+                GlassCard {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Network")
+                            .font(.subheadline)
+                            .fontWeight(.medium)
+                            .foregroundStyle(.secondary)
+                        
+                        NetworkSpeedView(
+                            uploadText: healthViewModel.uploadSpeedText,
+                            downloadText: healthViewModel.downloadSpeedText,
+                            isOffline: healthViewModel.isNetworkOffline
+                        )
+                    }
                 }
             }
         }
