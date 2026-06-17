@@ -65,6 +65,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **DIAG-06**: User sees which applications are consuming the most resources
 - [ ] **DIAG-07**: User sees actionable recommendations based on detected issues
 - [ ] **DIAG-08**: Diagnostic messages are context-specific (not generic)
+- [ ] **DIAG-09**: User sees "Why Is My Mac Hot?" analysis identifying thermal contributors
+- [ ] **DIAG-10**: "Why Is My Mac Hot?" provides specific suggested actions to reduce thermal load
 
 ### Power Mode
 
@@ -141,9 +143,9 @@ Deferred to future release. Tracked but not in current roadmap.
 | (Populated during roadmap creation) | | |
 
 **Coverage:**
-- v1 requirements: 42 total
+- v1 requirements: 44 total
 - Mapped to phases: 0
-- Unmapped: 42 ⚠️
+- Unmapped: 44 ⚠️
 
 ---
 *Requirements defined: 2026-06-17*
