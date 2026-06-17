@@ -38,7 +38,7 @@ Plans:
 ### Phase 2: System Health
 **Goal**: Live animated gauges showing CPU, memory, disk, temperature, battery, and uptime
 **Depends on**: Phase 1
-**Requirements**: HLTH-01, HLTH-02, HLTH-03, HLTH-04, HLTH-05, HLTH-06, HLTH-07, HLTH-08, ARCH-02, ARCH-05, ARCH-06
+**Requirements**: HLTH-01, HLTH-02, HLTH-03, HLTH-04, HLTH-05, HLTH-06, HLTH-07, HLTH-08, SHELL-02, ARCH-02, ARCH-05, ARCH-06
 **Success Criteria** (what must be TRUE):
   1. User sees CPU % as an animated circular gauge updating every second
   2. User sees memory usage as an animated circular gauge
@@ -142,7 +142,7 @@ Plans:
 ### Phase 9: Validation & Polish
 **Goal**: Architecture validation, self-monitoring, glassmorphism, compact/expanded, distribution prep
 **Depends on**: Phases 1-8
-**Requirements**: OBS-01, SHELL-10, SHELL-06, SHELL-02
+**Requirements**: OBS-01, SHELL-10, SHELL-06
 **Success Criteria** (what must be TRUE):
   1. Pulse's own resource usage is visible in debug mode (OBS-01)
   2. Glassmorphism design applied (translucent glass effect)
