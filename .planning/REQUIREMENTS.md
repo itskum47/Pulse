@@ -13,7 +13,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **SHELL-02**: User can optionally display live CPU%, Temperature, and RAM% in the menu bar text
 - [ ] **SHELL-03**: User can click menu bar icon to open the Pulse popover dashboard
 - [ ] **SHELL-04**: Dashboard closes when user clicks outside of it
-- [ ] **SHELL-05**: User can pin dashboard as a floating window that stays above other apps
+
 - [ ] **SHELL-06**: Dashboard supports compact mode (380×650) and expanded mode (500×850)
 - [ ] **SHELL-07**: App continues monitoring in background when dashboard is closed
 - [ ] **SHELL-08**: App does not appear in macOS Dock (agent app / LSUIElement)
@@ -80,8 +80,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **STORE-01**: App stores 24 hours of rolling metrics history (CPU, memory, disk, temp, battery, network) in SQLite
 - [ ] **STORE-02**: App stores user preferences in UserDefaults (window position, layout, Power Mode settings)
-- [ ] **STORE-03**: User can configure metrics retention up to 7 days
-- [ ] **STORE-04**: All data remains local — zero cloud, no telemetry without explicit opt-in
+- [ ] **STORE-03**: All data remains local — zero cloud, no telemetry without explicit opt-in
+
+### Observability
+
+- [ ] **OBS-01**: User can see Pulse's own CPU and memory usage when developer/debug mode is enabled
 
 ### Architecture
 
@@ -113,6 +116,11 @@ Deferred to future release. Tracked but not in current roadmap.
 - **DEV-01**: User can enable Developer Mode to see Docker containers, SSH sessions, VPN status, Git activity
 - **DEV-02**: User can see Kubernetes context information
 
+### Deferred from v1
+
+- **SHELL-05**: User can pin dashboard as a floating window (not core to "why is my Mac hot/slow")
+- **STORE-04**: User can configure metrics retention up to 7 days (24h default is sufficient for MVP)
+
 ### Advanced Features (v2+)
 
 - **ADV-01**: Predictive thermal analysis
@@ -140,12 +148,68 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (Populated during roadmap creation) | | |
+| SHELL-01 | Phase 1 | Pending |
+| SHELL-02 | Phase 1 | Pending |
+| SHELL-03 | Phase 1 | Pending |
+| SHELL-04 | Phase 1 | Pending |
+| SHELL-06 | Phase 9 | Pending |
+| SHELL-07 | Phase 1 | Pending |
+| SHELL-08 | Phase 1 | Pending |
+| SHELL-09 | Phase 1 | Pending |
+| SHELL-10 | Phase 9 | Pending |
+| HLTH-01 | Phase 2 | Pending |
+| HLTH-02 | Phase 2 | Pending |
+| HLTH-03 | Phase 2 | Pending |
+| HLTH-04 | Phase 2 | Pending |
+| HLTH-05 | Phase 2 | Pending |
+| HLTH-06 | Phase 2 | Pending |
+| HLTH-07 | Phase 2 | Pending |
+| HLTH-08 | Phase 2 | Pending |
+| NET-01 | Phase 3 | Pending |
+| NET-02 | Phase 3 | Pending |
+| NET-03 | Phase 3 | Pending |
+| HEAT-01 | Phase 5 | Pending |
+| HEAT-02 | Phase 5 | Pending |
+| HEAT-03 | Phase 5 | Pending |
+| HEAT-04 | Phase 5 | Pending |
+| HEAT-05 | Phase 5 | Pending |
+| APPS-01 | Phase 4 | Pending |
+| APPS-02 | Phase 4 | Pending |
+| APPS-03 | Phase 4 | Pending |
+| APPS-04 | Phase 4 | Pending |
+| APPS-05 | Phase 4 | Pending |
+| APPS-06 | Phase 4 | Pending |
+| APPS-07 | Phase 4 | Pending |
+| DIAG-01 | Phase 6 | Pending |
+| DIAG-02 | Phase 6 | Pending |
+| DIAG-03 | Phase 6 | Pending |
+| DIAG-04 | Phase 6 | Pending |
+| DIAG-05 | Phase 6 | Pending |
+| DIAG-06 | Phase 6 | Pending |
+| DIAG-07 | Phase 6 | Pending |
+| DIAG-08 | Phase 6 | Pending |
+| DIAG-09 | Phase 6 | Pending |
+| DIAG-10 | Phase 6 | Pending |
+| PWR-01 | Phase 7 | Pending |
+| PWR-02 | Phase 7 | Pending |
+| PWR-03 | Phase 7 | Pending |
+| PWR-04 | Phase 7 | Pending |
+| PWR-05 | Phase 7 | Pending |
+| STORE-01 | Phase 8 | Pending |
+| STORE-02 | Phase 8 | Pending |
+| STORE-03 | Phase 8 | Pending |
+| OBS-01 | Phase 9 | Pending |
+| ARCH-01 | Phase 1 | Pending |
+| ARCH-02 | Phase 2 | Pending |
+| ARCH-03 | Phase 1 | Pending |
+| ARCH-04 | Phase 1 | Pending |
+| ARCH-05 | Phase 9 | Pending |
+| ARCH-06 | Phase 2 | Pending |
 
 **Coverage:**
-- v1 requirements: 44 total
-- Mapped to phases: 0
-- Unmapped: 44 ⚠️
+- v1 requirements: 43 total
+- Mapped to phases: 43
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-06-17*
