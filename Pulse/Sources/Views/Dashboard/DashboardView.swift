@@ -39,7 +39,11 @@ struct DashboardView: View {
                             PlaceholderSection(title: "Diagnostics", icon: "stethoscope", phase: 6)
                         }
                     case .power:
-                        PlaceholderSection(title: "Power Mode", icon: "bolt.fill", phase: 7)
+                        if FeatureFlags.powerMode {
+                            PowerView()
+                        } else {
+                            PlaceholderSection(title: "Power Mode", icon: "bolt.fill", phase: 7)
+                        }
                     }
                 }
                 .padding(.horizontal, 16)
