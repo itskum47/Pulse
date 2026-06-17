@@ -1,4 +1,5 @@
 import Foundation
+import AppKit
 
 /// Base protocol for all monitoring services.
 /// Defines the lifecycle and polling configuration.
@@ -70,3 +71,23 @@ struct NetworkMetrics: Sendable, Equatable {
     let bytesReceived: UInt64
     let bytesSent: UInt64
 }
+
+// MARK: - Processes
+
+struct AppProcess: Identifiable, Equatable, Sendable {
+    let id: pid_t
+    let name: String
+    let cpuUsage: Double
+    let memoryBytes: UInt64
+    let bundleURL: URL?
+    let icon: NSImage?
+    
+    static func == (lhs: AppProcess, rhs: AppProcess) -> Bool {
+        lhs.id == rhs.id && lhs.cpuUsage == rhs.cpuUsage && lhs.memoryBytes == rhs.memoryBytes
+    }
+}
+
+protocol ProcessProvider: Sendable {
+    func getRunningProcesses() throws -> [AppProcess]
+}
+

@@ -8,7 +8,7 @@ Pulse is built in 9 phases following a strict dependency chain. Each phase deliv
 
 - [ ] **Phase 1: App Shell** - Menu bar app, popover dashboard, background monitoring, architecture scaffolding
 - [ ] **Phase 2: System Health** - CPU, memory, disk, temperature, battery gauges with live updates
-- [ ] **Phase 3: Network Monitor** - Download/upload speed and interface display
+- [x] **Phase 3: Network Monitor** - Download/upload speed and interface display
 - [ ] **Phase 4: Running Applications** - Process list with sorting, filtering, and actions
 - [ ] **Phase 5: Heat Contributors** - Thermal estimation engine with heat scores and rankings
 - [ ] **Phase 6: Diagnostics** - "Why Is My Mac Slow?" + "Why Is My Mac Hot?" with health scoring
@@ -63,8 +63,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: Network monitoring service (getifaddrs byte counting + NWPathMonitor)
-- [ ] 03-02: Network section UI with speed display and interface label
+- [x] 03-01: Network monitoring service (getifaddrs byte counting + NWPathMonitor)
+- [x] 03-02: Network section UI with speed display and interface label
 
 ### Phase 4: Running Applications
 **Goal**: Sortable, searchable list of running apps with quit/reveal actions
@@ -165,7 +165,7 @@ Phases 1 → 2 → 3 + 4 + 7 + 8 (parallel) → 5 → 6 → 9
 |-------|----------------|--------|-----------|
 | 1. App Shell | 3/3 | Complete | 2026-06-17 |
 | 2. System Health | 3/3 | Complete | 2026-06-17 |
-| 3. Network Monitor | 0/2 | Not started | - |
+| 3. Network Monitor | 2/2 | Complete | 2026-06-17 |
 | 4. Running Applications | 0/3 | Not started | - |
 | 5. Heat Contributors | 0/2 | Not started | - |
 | 6. Diagnostics | 0/3 | Not started | - |

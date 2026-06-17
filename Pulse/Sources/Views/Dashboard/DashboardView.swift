@@ -21,7 +21,11 @@ struct DashboardView: View {
                     case .overview:
                         OverviewSection(healthViewModel: healthViewModel)
                     case .processes:
-                        PlaceholderSection(title: "Running Applications", icon: "list.bullet", phase: 4)
+                        if FeatureFlags.runningApplications {
+                            ProcessesView()
+                        } else {
+                            PlaceholderSection(title: "Running Applications", icon: "list.bullet", phase: 4)
+                        }
                     case .heat:
                         PlaceholderSection(title: "Heat Contributors", icon: "flame.fill", phase: 5)
                     case .diagnostics:
