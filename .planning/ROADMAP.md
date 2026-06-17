@@ -9,7 +9,7 @@ Pulse is built in 9 phases following a strict dependency chain. Each phase deliv
 - [ ] **Phase 1: App Shell** - Menu bar app, popover dashboard, background monitoring, architecture scaffolding
 - [ ] **Phase 2: System Health** - CPU, memory, disk, temperature, battery gauges with live updates
 - [x] **Phase 3: Network Monitor** - Download/upload speed and interface display
-- [ ] **Phase 4: Running Applications** - Process list with sorting, filtering, and actions
+- [x] **Phase 4: Running Applications** - Process list with sorting, filtering, and actions
 - [ ] **Phase 5: Heat Contributors** - Thermal estimation engine with heat scores and rankings
 - [ ] **Phase 6: Diagnostics** - "Why Is My Mac Slow?" + "Why Is My Mac Hot?" with health scoring
 - [ ] **Phase 7: Power Mode** - Caffeinate integration with workload detection
@@ -77,9 +77,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 04-01: Process monitoring service (sysctl KERN_PROC + NSWorkspace for icons/names)
-- [ ] 04-02: Running apps list UI with LazyVStack, sorting, and search
-- [ ] 04-03: App actions (Quit with confirmation, Reveal in Finder, Open Activity Monitor)
+- [x] 04-01: Process monitoring service (sysctl KERN_PROC + NSWorkspace for icons/names)
+- [x] 04-02: Running apps list UI with LazyVStack, sorting, and search
+- [x] 04-03: App actions (Quit with confirmation, Reveal in Finder, Open Activity Monitor)
 
 ### Phase 5: Heat Contributors
 **Goal**: Thermal estimation engine ranking apps by heat score with explanations
@@ -166,7 +166,7 @@ Phases 1 → 2 → 3 + 4 + 7 + 8 (parallel) → 5 → 6 → 9
 | 1. App Shell | 3/3 | Complete | 2026-06-17 |
 | 2. System Health | 3/3 | Complete | 2026-06-17 |
 | 3. Network Monitor | 2/2 | Complete | 2026-06-17 |
-| 4. Running Applications | 0/3 | Not started | - |
+| 4. Running Applications | 3/3 | Complete | 2026-06-17 |
 | 5. Heat Contributors | 0/2 | Not started | - |
 | 6. Diagnostics | 0/3 | Not started | - |
 | 7. Power Mode | 0/2 | Not started | - |

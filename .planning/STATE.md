@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-06-17)
 
 **Core value:** Users can instantly understand why their Mac is hot or slow, and take action to fix it.
-**Current focus:** Phase 4: Running Applications
+**Current focus:** Phase 5: Heat Contributors
 
 ## Current Position
 
-Phase: 4 of 9 (Running Applications)
-Plan: 0 of 3 in current phase
+Phase: 5 of 9 (Heat Contributors)
+Plan: 0 of 2 in current phase
 Status: Ready to plan
-Last activity: 2026-06-17 — Completed Phase 3 (Network Monitor)
+Last activity: 2026-06-17 — Completed Phase 4 (Running Applications)
 
-Progress: ▓▓▓░░░░░░░ 33%
+Progress: ▓▓▓▓░░░░░░ 44%
 
 ## Performance Metrics
 

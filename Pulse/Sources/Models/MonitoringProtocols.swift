@@ -91,3 +91,18 @@ protocol ProcessProvider: Sendable {
     func getRunningProcesses() throws -> [AppProcess]
 }
 
+// MARK: - Heat Engine
+
+struct HeatContributor: Identifiable, Equatable, Sendable {
+    let process: AppProcess
+    let score: Int // 0 to 100
+    let explanation: String
+    
+    var id: pid_t { process.id }
+}
+
+protocol HeatEngine: Sendable {
+    func calculateHeat(for processes: [AppProcess]) -> [HeatContributor]
+}
+
+
