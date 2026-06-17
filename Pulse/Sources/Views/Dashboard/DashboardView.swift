@@ -33,7 +33,11 @@ struct DashboardView: View {
                             PlaceholderSection(title: "Heat Contributors", icon: "flame.fill", phase: 5)
                         }
                     case .diagnostics:
-                        PlaceholderSection(title: "Diagnostics", icon: "stethoscope", phase: 6)
+                        if FeatureFlags.diagnosticsEngine {
+                            DiagnosticsView()
+                        } else {
+                            PlaceholderSection(title: "Diagnostics", icon: "stethoscope", phase: 6)
+                        }
                     case .power:
                         PlaceholderSection(title: "Power Mode", icon: "bolt.fill", phase: 7)
                     }

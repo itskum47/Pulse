@@ -105,4 +105,36 @@ protocol HeatEngine: Sendable {
     func calculateHeat(for processes: [AppProcess]) -> [HeatContributor]
 }
 
+// MARK: - Diagnostics
+
+enum IssueSeverity: Comparable, Sendable {
+    case info
+    case warning
+    case critical
+}
+
+struct DiagnosticIssue: Identifiable, Equatable, Sendable {
+    let id = UUID()
+    let severity: IssueSeverity
+    let title: String
+    let description: String
+    let recommendation: String
+}
+
+struct SystemDiagnostic: Equatable, Sendable {
+    let score: Int // 0 to 100
+    let issues: [DiagnosticIssue]
+}
+
+protocol DiagnosticsEngine: Sendable {
+    func runDiagnostics(
+        cpu: Double,
+        memory: MemoryMetrics,
+        disk: DiskMetrics,
+        battery: BatteryMetrics,
+        heatContributors: [HeatContributor]
+    ) -> SystemDiagnostic
+}
+
+
 

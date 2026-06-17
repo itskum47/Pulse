@@ -10,7 +10,7 @@ Pulse is built in 9 phases following a strict dependency chain. Each phase deliv
 - [ ] **Phase 2: System Health** - CPU, memory, disk, temperature, battery gauges with live updates
 - [x] **Phase 3: Network Monitor** - Download/upload speed and interface display
 - [x] **Phase 4: Running Applications** - Process list with sorting, filtering, and actions
-- [ ] **Phase 5: Heat Contributors** - Thermal estimation engine with heat scores and rankings
+- [x] **Phase 5: Heat Contributors** - Thermal estimation engine with heat scores and rankings
 - [ ] **Phase 6: Diagnostics** - "Why Is My Mac Slow?" + "Why Is My Mac Hot?" with health scoring
 - [ ] **Phase 7: Power Mode** - Caffeinate integration with workload detection
 - [ ] **Phase 8: Storage** - SQLite metrics history with 24h rolling retention
@@ -92,8 +92,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: Heat scoring engine (CPU time × weight + memory pressure → score 0-100)
-- [ ] 05-02: Heat contributors UI with ranked list, indicators, and explanations
+- [x] 05-01: Heat scoring engine (CPU time × weight + memory pressure → score 0-100)
+- [x] 05-02: Heat contributors UI with ranked list, indicators, and explanations
 
 ### Phase 6: Diagnostics
 **Goal**: "Why Is My Mac Slow?" and "Why Is My Mac Hot?" with health score and actionable recommendations
@@ -167,7 +167,7 @@ Phases 1 → 2 → 3 + 4 + 7 + 8 (parallel) → 5 → 6 → 9
 | 2. System Health | 3/3 | Complete | 2026-06-17 |
 | 3. Network Monitor | 2/2 | Complete | 2026-06-17 |
 | 4. Running Applications | 3/3 | Complete | 2026-06-17 |
-| 5. Heat Contributors | 0/2 | Not started | - |
+| 5. Heat Contributors | 2/2 | Complete | 2026-06-17 |
 | 6. Diagnostics | 0/3 | Not started | - |
 | 7. Power Mode | 0/2 | Not started | - |
 | 8. Storage | 0/2 | Not started | - |
