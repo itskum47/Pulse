@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-06-17)
 
 **Core value:** Users can instantly understand why their Mac is hot or slow, and take action to fix it.
-**Current focus:** Phase 8: Storage
+**Current focus:** Phase 9: Validation & Polish
 
 ## Current Position
 
-Phase: 8 of 9 (Storage)
-Plan: 0 of 2 in current phase
+Phase: 9 of 9 (Validation & Polish)
+Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-06-17 — Completed Phase 7 (Power Mode)
+Last activity: 2026-06-17 — Completed Phase 8 (Storage)
 
-Progress: ▓▓▓▓▓▓▓░░░ 77%
+Progress: ▓▓▓▓▓▓▓▓░░ 88%
 
 ## Performance Metrics
 

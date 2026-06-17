@@ -13,7 +13,7 @@ Pulse is built in 9 phases following a strict dependency chain. Each phase deliv
 - [x] **Phase 5: Heat Contributors** - Thermal estimation engine with heat scores and rankings
 - [x] **Phase 6: Diagnostics** - "Why Is My Mac Slow?" + "Why Is My Mac Hot?" with health scoring
 - [x] **Phase 7: Power Mode** - Caffeinate integration with workload detection
-- [ ] **Phase 8: Storage** - SQLite metrics history with 24h rolling retention
+- [x] **Phase 8: Storage** - SQLite metrics history with 24h rolling retention
 - [ ] **Phase 9: Validation & Polish** - Architecture validation, glassmorphism, performance optimization
 
 ## Phase Details
@@ -136,8 +136,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 08-01: SQLite schema and GRDB.swift integration for time-series metrics
-- [ ] 08-02: Preferences system (UserDefaults) and 24h retention cleanup
+- [x] 08-01: GRDB SQLite schema & repository (metrics history)
+- [x] 08-02: Preferences layer (UserDefaults) for user settingstion cleanup
 
 ### Phase 9: Validation & Polish
 **Goal**: Architecture validation, self-monitoring, glassmorphism, compact/expanded, distribution prep
@@ -170,5 +170,5 @@ Phases 1 → 2 → 3 + 4 + 7 + 8 (parallel) → 5 → 6 → 9
 | 5. Heat Contributors | 2/2 | Complete | 2026-06-17 |
 | 6. Diagnostics | 3/3 | Complete | 2026-06-17 |
 | 7. Power Mode | 2/2 | Complete | 2026-06-17 |
-| 8. Storage | 0/2 | Not started | - |
+| 8. Storage | 2/2 | Complete | 2026-06-17 |
 | 9. Validation & Polish | 0/3 | Not started | - |
