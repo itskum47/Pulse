@@ -12,6 +12,7 @@ actor MetricsMonitor: SystemMonitor {
     private let diskProvider: DiskProvider
     private let batteryProvider: BatteryProvider
     private let networkProvider: NetworkProvider
+    private var storageManager: StorageManager?
     
     // Previous network state for calculating speed
     private var lastNetworkMetrics: NetworkMetrics?
@@ -34,6 +35,12 @@ actor MetricsMonitor: SystemMonitor {
         self.batteryProvider = batteryProvider
         self.networkProvider = networkProvider
         self.updateCallback = updateCallback
+        
+        do {
+            self.storageManager = try StorageManagerImpl()
+        } catch {
+            print("Failed to init storage: \(error)")
+        }
     }
     
     func start() {
@@ -88,6 +95,15 @@ actor MetricsMonitor: SystemMonitor {
             await MainActor.run {
                 updateCallback(cpu, mem, disk, battery, uploadSpeed, downloadSpeed)
             }
+            
+            try? await storageManager?.saveMetric(
+                cpu: cpu,
+                memoryActive: mem.active,
+                memoryTotal: mem.total,
+                diskUsed: disk.used,
+                diskTotal: disk.total,
+                battery: Double(battery.percentage)
+            )
             
             // Sleep for the current interval
             do {

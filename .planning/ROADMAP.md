@@ -12,7 +12,7 @@ Pulse is built in 9 phases following a strict dependency chain. Each phase deliv
 - [x] **Phase 4: Running Applications** - Process list with sorting, filtering, and actions
 - [x] **Phase 5: Heat Contributors** - Thermal estimation engine with heat scores and rankings
 - [x] **Phase 6: Diagnostics** - "Why Is My Mac Slow?" + "Why Is My Mac Hot?" with health scoring
-- [ ] **Phase 7: Power Mode** - Caffeinate integration with workload detection
+- [x] **Phase 7: Power Mode** - Caffeinate integration with workload detection
 - [ ] **Phase 8: Storage** - SQLite metrics history with 24h rolling retention
 - [ ] **Phase 9: Validation & Polish** - Architecture validation, glassmorphism, performance optimization
 
@@ -122,8 +122,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 07-01: Power management service (IOPMAssertionCreateWithProperties) with assertion lifecycle
-- [ ] 07-02: Power Mode UI with toggles, workload indicators, and status
+- [x] 07-01: Caffeinate task manager (system sleep, display sleep prevention)
+- [x] 07-02: Power Mode UI (toggle buttons, active status indicator)s, and status
 
 ### Phase 8: Storage
 **Goal**: SQLite rolling metrics history and UserDefaults preferences persistence
@@ -169,6 +169,6 @@ Phases 1 → 2 → 3 + 4 + 7 + 8 (parallel) → 5 → 6 → 9
 | 4. Running Applications | 3/3 | Complete | 2026-06-17 |
 | 5. Heat Contributors | 2/2 | Complete | 2026-06-17 |
 | 6. Diagnostics | 3/3 | Complete | 2026-06-17 |
-| 7. Power Mode | 0/2 | Not started | - |
+| 7. Power Mode | 2/2 | Complete | 2026-06-17 |
 | 8. Storage | 0/2 | Not started | - |
 | 9. Validation & Polish | 0/3 | Not started | - |
