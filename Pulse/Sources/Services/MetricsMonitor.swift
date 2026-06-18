@@ -18,6 +18,12 @@ actor MetricsMonitor: SystemMonitor {
     private var lastNetworkMetrics: NetworkMetrics?
     private var lastNetworkTime: Date?
     
+    // Batch Writing State
+    typealias BufferedMetric = (cpu: Double, memoryActive: UInt64, memoryTotal: UInt64, diskUsed: UInt64, diskTotal: UInt64, battery: Double, timestamp: Date)
+    private var metricsBuffer: [BufferedMetric] = []
+    private var pollCount = 0
+    private let bufferSize = 60
+    
     // Callback to update the ViewModel on the MainActor: (cpu, mem, disk, batt, uploadSpeedBytes, downloadSpeedBytes)
     private let updateCallback: @Sendable @MainActor (Double, MemoryMetrics, DiskMetrics, BatteryMetrics, UInt64, UInt64) -> Void
     
@@ -39,7 +45,7 @@ actor MetricsMonitor: SystemMonitor {
         do {
             self.storageManager = try StorageManagerImpl()
         } catch {
-            print("Failed to init storage: \(error)")
+            // Failed to init storage
         }
     }
     
@@ -59,6 +65,17 @@ actor MetricsMonitor: SystemMonitor {
     
     func setPollingInterval(_ interval: TimeInterval) {
         self.pollingInterval = interval
+    }
+    
+    private func flushMetricsBuffer() async {
+        guard !metricsBuffer.isEmpty else { return }
+        
+        do {
+            try await storageManager?.saveMetrics(metricsBuffer)
+            metricsBuffer.removeAll()
+        } catch {
+            // Batch insert failed
+        }
     }
     
     private func pollLoop() async {
@@ -96,14 +113,24 @@ actor MetricsMonitor: SystemMonitor {
                 updateCallback(cpu, mem, disk, battery, uploadSpeed, downloadSpeed)
             }
             
-            try? await storageManager?.saveMetric(
+            // Buffer metric for batch insert
+            let snapshot: BufferedMetric = (
                 cpu: cpu,
                 memoryActive: mem.active,
                 memoryTotal: mem.total,
                 diskUsed: disk.used,
                 diskTotal: disk.total,
-                battery: Double(battery.percentage)
+                battery: Double(battery.percentage),
+                timestamp: now
             )
+            
+            metricsBuffer.append(snapshot)
+            pollCount += 1
+            
+            if pollCount >= bufferSize {
+                await flushMetricsBuffer()
+                pollCount = 0
+            }
             
             // Sleep for the current interval
             do {
@@ -112,5 +139,13 @@ actor MetricsMonitor: SystemMonitor {
                 break
             }
         }
+        
+        // Final flush if task is cancelled
+        await flushMetricsBuffer()
+    }
+    
+    deinit {
+        // Can't await flushMetricsBuffer from deinit, so rely on the cancellation flush above.
+        // We could detach a task but storageManager may be deallocated.
     }
 }

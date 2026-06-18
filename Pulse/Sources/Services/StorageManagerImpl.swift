@@ -28,6 +28,8 @@ protocol StorageManager: Sendable {
         battery: Double
     ) async throws
     
+    func saveMetrics(_ metrics: [(cpu: Double, memoryActive: UInt64, memoryTotal: UInt64, diskUsed: UInt64, diskTotal: UInt64, battery: Double, timestamp: Date)]) async throws
+    
     func fetchRecentMetrics(limit: Int) async throws -> [SystemMetricRecord]
     func cleanupOldMetrics(olderThan: Date) async throws
 }
@@ -91,6 +93,24 @@ actor StorageManagerImpl: StorageManager {
         )
         try await dbPool.write { db in
             try record.insert(db)
+        }
+    }
+    
+    func saveMetrics(_ metrics: [(cpu: Double, memoryActive: UInt64, memoryTotal: UInt64, diskUsed: UInt64, diskTotal: UInt64, battery: Double, timestamp: Date)]) async throws {
+        try await dbPool.write { db in
+            for m in metrics {
+                let record = SystemMetricRecord(
+                    id: nil,
+                    timestamp: m.timestamp,
+                    cpuPercentage: m.cpu,
+                    memoryActive: m.memoryActive,
+                    memoryTotal: m.memoryTotal,
+                    diskUsed: m.diskUsed,
+                    diskTotal: m.diskTotal,
+                    batteryPercentage: m.battery
+                )
+                try record.insert(db)
+            }
         }
     }
     

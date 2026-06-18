@@ -33,7 +33,7 @@ final class NetworkProviderImpl: NetworkProvider {
             }
             ptr = interface.pointee.ifa_next
         }
-        
+        // Log disabled
         return NetworkMetrics(bytesReceived: bytesReceived, bytesSent: bytesSent)
     }
 }

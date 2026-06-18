@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, @unchecked Sendable {
 
     private func setupPopover() {
         popover = NSPopover()
-        popover?.contentSize = NSSize(width: 380, height: 650) // Compact mode
+        popover?.contentSize = NSSize(width: 820, height: 620)
         popover?.behavior = .transient // Click-outside-to-close
         popover?.animates = true
 

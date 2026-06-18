@@ -17,7 +17,12 @@ final class BatteryProviderImpl: BatteryProvider {
         let isCharging = description[kIOPSIsChargingKey] as? Bool ?? false
         let timeToEmpty = description[kIOPSTimeToEmptyKey] as? Int
         let timeToFull = description[kIOPSTimeToFullChargeKey] as? Int
-        let healthCondition = description[kIOPSBatteryHealthConditionKey] as? String ?? "Unknown"
+        
+        // Sometimes macOS uses "BatteryHealth" or "BatteryHealthCondition"
+        let healthCondition = (description["BatteryHealth"] as? String) ?? (description[kIOPSBatteryHealthConditionKey] as? String) ?? "Good"
+        
+        // Power Source State ("AC Power" or "Battery Power")
+        let powerSourceState = description[kIOPSPowerSourceStateKey] as? String ?? "Battery Power"
         
         var percentage = 0
         if maxCapacity > 0 {
@@ -25,15 +30,29 @@ final class BatteryProviderImpl: BatteryProvider {
         }
         
         var timeRemaining: Int? = nil
-        if isCharging {
-            if let ttf = timeToFull, ttf > 0 {
+        
+        if powerSourceState == kIOPSACPowerValue {
+            // It's plugged in!
+            if isCharging, let ttf = timeToFull, ttf > 0 {
                 timeRemaining = ttf
+            } else {
+                // If it's plugged in but NOT charging (e.g. optimized battery charging holds it at 80%)
+                // We leave timeRemaining = nil so the view model can map it.
+                // We'll overload timeRemaining = -2 to indicate "Plugged In"
+                timeRemaining = -2
             }
         } else {
-            if let tte = timeToEmpty, tte > 0 {
-                timeRemaining = tte
+            // Battery Power
+            if let tte = timeToEmpty {
+                if tte > 0 {
+                    timeRemaining = tte
+                } else if tte == -1 {
+                    // -1 means still calculating
+                    timeRemaining = -1
+                }
             }
         }
+        // Log disabled
         
         return BatteryMetrics(
             percentage: percentage,

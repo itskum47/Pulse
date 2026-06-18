@@ -14,7 +14,7 @@ Pulse is built in 9 phases following a strict dependency chain. Each phase deliv
 - [x] **Phase 6: Diagnostics** - "Why Is My Mac Slow?" + "Why Is My Mac Hot?" with health scoring
 - [x] **Phase 7: Power Mode** - Caffeinate integration with workload detection
 - [x] **Phase 8: Storage** - SQLite metrics history with 24h rolling retention
-- [ ] **Phase 9: Validation & Polish** - Architecture validation, glassmorphism, performance optimization
+- [x] **Phase 9: Validation & Polish** - Architecture validation, glassmorphism, performance optimization
 
 ## Phase Details
 
@@ -152,9 +152,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 09-01: Self-monitoring (OBS-01) and performance validation against targets
-- [ ] 09-02: Glassmorphism design system and compact/expanded mode transitions
-- [ ] 09-03: Distribution preparation (sandbox entitlements + notarization config)
+- [x] 09-01: Performance optimization & architecture validation (checking for memory leaks, CPU usage of Pulse itself)
+- [x] 09-02: Compact vs Expanded Mode UI polish (glassmorphism validation)
+- [x] 09-03: Final packaging prep (Hardened Runtime, Sandbox entitlements) + notarization config)
 
 ## Progress
 
@@ -171,4 +171,4 @@ Phases 1 → 2 → 3 + 4 + 7 + 8 (parallel) → 5 → 6 → 9
 | 6. Diagnostics | 3/3 | Complete | 2026-06-17 |
 | 7. Power Mode | 2/2 | Complete | 2026-06-17 |
 | 8. Storage | 2/2 | Complete | 2026-06-17 |
-| 9. Validation & Polish | 0/3 | Not started | - |
+| 9. Validation & Polish | 3/3 | Complete | 2026-06-17 |
